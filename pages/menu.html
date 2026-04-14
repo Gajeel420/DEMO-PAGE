@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TuTu's Chill & Brew Menu - Premium coffee drinks, specialty teas, and homemade pastries.">
+  <title>Menu - TuTu's Chill & Brew LLC</title>
+
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .menu-section {
+      margin-bottom: var(--space-3xl);
+    }
+
+    .menu-section h3 {
+      color: var(--color-accent-primary);
+      margin-top: var(--space-2xl);
+      padding-bottom: var(--space-base);
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: var(--space-lg) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-name {
+      font-family: var(--font-display);
+      font-weight: var(--font-bold);
+      color: var(--color-primary-brown);
+      margin-bottom: var(--space-sm);
+    }
+
+    .item-description {
+      font-size: var(--text-sm);
+      color: var(--color-text-light);
+      margin-bottom: 0;
+    }
+
+    .item-price {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: var(--font-bold);
+      color: var(--color-warm-copper);
+      text-align: right;
+      white-space: nowrap;
+      margin-left: var(--space-lg);
+    }
+
+    .seasonal-banner {
+      background: linear-gradient(135deg, var(--color-sage-green), var(--color-warm-copper));
+      color: white;
+      padding: var(--space-xl);
+      border-radius: var(--radius-xl);
+      margin-bottom: var(--space-2xl);
+      text-align: center;
+    }
+
+    .seasonal-banner h3 {
+      color: white;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== HEADER & NAVIGATION ==================== -->
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        TuTu's <span>Chill & Brew</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="location.html">Location</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PAGE HEADER ==================== -->
+    <section class="hero" style="height: 300px;">
+      <div class="hero-content">
+        <h1>Our Menu</h1>
+        <p>Thoughtfully crafted beverages and local favorites</p>
+      </div>
+    </section>
+
+    <!-- ==================== MENU CONTENT ==================== -->
+    <section class="wrapper">
+      <div class="container" style="max-width: 800px;">
+        <!-- Seasonal Specials -->
+        <div class="seasonal-banner">
+          <h3>🌟 Seasonal Specials</h3>
+          <p style="margin: var(--space-base) 0 0 0;">Try our limited-time Louisiana-inspired drinks!</p>
+        </div>
+
+        <!-- ESPRESSO DRINKS -->
+        <div class="menu-section">
+          <h3>Espresso Drinks</h3>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Signature Latte</div>
+              <div class="item-description">Double espresso with velvety steamed milk and local honey</div>
+            </div>
+            <div class="item-price">$4.50</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Cappuccino</div>
+              <div class="item-description">Double espresso with equal parts steamed milk and microfoam</div>
+            </div>
+            <div class="item-price">$4.25</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Americano</div>
+              <div class="item-description">Rich espresso shots topped with hot water for bold flavor</div>
+            </div>
+            <div class="item-price">$3.50</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Mocha</div>
+              <div class="item-description">Espresso and steamed milk with rich chocolate and whipped cream</div>
+            </div>
+            <div class="item-price">$4.75</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Caramel Macchiato</div>
+              <div class="item-description">Espresso "marked" with steamed milk and drizzled caramel</div>
+            </div>
+            <div class="item-price">$4.50</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Cortado</div>
+              <div class="item-description">Equal parts espresso and steamed milk for perfect balance</div>
+            </div>
+            <div class="item-price">$3.75</div>
+          </div>
+        </div>
+
+        <!-- BREWED COFFEE -->
+        <div class="menu-section">
+          <h3>Brewed Coffee</h3>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">House Blend</div>
+              <div class="item-description">Our signature smooth and balanced daily roast</div>
+            </div>
+            <div class="item-price">$2.75</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Single Origin Pour Over</div>
+              <div class="item-description">Freshly brewed single-origin coffee highlighting unique terroir</div>
+            </div>
+            <div class="item-price">$3.50</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Cold Brew</div>
+              <div class="item-description">Smooth, bold cold brew made fresh daily</div>
+            </div>
+            <div class="item-price">$3.75</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Iced Coffee</div>
+              <div class="item-description">House blend served over ice with your choice of milk</div>
+            </div>
+            <div class="item-price">$3.25</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">French Press</div>
+              <div class="item-description">Full-bodied coffee brewed to order - perfect for two</div>
+            </div>
+            <div class="item-price">$6.50</div>
+          </div>
+        </div>
+
+        <!-- TEA SELECTIONS -->
+        <div class="menu-section">
+          <h3>Tea Selections</h3>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">English Breakfast</div>
+              <div class="item-description">Classic bold blend of black teas</div>
+            </div>
+            <div class="item-price">$3.00</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Earl Grey</div>
+              <div class="item-description">Bergamot-infused black tea with aromatic notes</div>
+            </div>
+            <div class="item-price">$3.00</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Green Tea</div>
+              <div class="item-description">Light and refreshing, antioxidant-rich green tea</div>
+            </div>
+            <div class="item-price">$2.75</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Herbal Infusion</div>
+              <div class="item-description">Soothing blend of local herbs and botanicals - caffeine-free</div>
+            </div>
+            <div class="item-price">$3.50</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Chai Latte</div>
+              <div class="item-description">Spiced tea with steamed milk and warming spices</div>
+            </div>
+            <div class="item-price">$4.00</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Matcha Latte</div>
+              <div class="item-description">Creamy green tea powder whisked with steamed milk</div>
+            </div>
+            <div class="item-price">$4.50</div>
+          </div>
+        </div>
+
+        <!-- SPECIALTY DRINKS -->
+        <div class="menu-section">
+          <h3>Specialty Drinks</h3>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Louisiana Lavender Latte</div>
+              <div class="item-description">Espresso with lavender syrup and steamed milk</div>
+            </div>
+            <div class="item-price">$4.75</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Seasonal Spice</div>
+              <div class="item-description">Rotating seasonal flavors and limited-time specialties</div>
+            </div>
+            <div class="item-price">$4.50</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Honey Oat Milk Latte</div>
+              <div class="item-description">Espresso with creamy oat milk and local honey</div>
+            </div>
+            <div class="item-price">$4.75</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Dirty Chai</div>
+              <div class="item-description">Chai latte with a shot of espresso for extra kick</div>
+            </div>
+            <div class="item-price">$4.50</div>
+          </div>
+        </div>
+
+        <!-- PASTRIES & SNACKS -->
+        <div class="menu-section">
+          <h3>Pastries & Snacks</h3>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Homemade Croissant</div>
+              <div class="item-description">Buttery, flaky pastry - plain or chocolate-filled</div>
+            </div>
+            <div class="item-price">$3.50</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Blueberry Muffin</div>
+              <div class="item-description">Fresh baked with local blueberries</div>
+            </div>
+            <div class="item-price">$3.00</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Cinnamon Roll</div>
+              <div class="item-description">Warm, gooey cinnamon roll with cream cheese frosting</div>
+            </div>
+            <div class="item-price">$3.75</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Granola & Yogurt Parfait</div>
+              <div class="item-description">Creamy yogurt, homemade granola, and fresh berries</div>
+            </div>
+            <div class="item-price">$5.00</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-name">Bagel with Cream Cheese</div>
+              <div class="item-description">Fresh bagels with your choice of cream cheese</div>
+            </div>
+            <div class="item-price">$3.25</div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div style="background-color: var(--color-bg-secondary); padding: var(--space-lg); border-radius: var(--radius-lg); margin-top: var(--space-2xl);">
+          <h4>Allergen Information</h4>
+          <p>Our menu contains and may come into contact with milk, nuts, eggs, soy, wheat, and other allergens. Please speak with our staff about your specific dietary needs and allergies. We take your health seriously!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div>
+        <h4>TuTu's Chill & Brew</h4>
+        <p>Your local coffee and tea sanctuary in Winnfield, Louisiana.</p>
+        <ul class="social-links">
+          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">f</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">📷</a></li>
+          <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">𝕏</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Mon - Fri: 6am - 6pm</li>
+          <li>Sat - Sun: 7am - 5pm</li>
+          <li><a href="location.html">See Full Hours</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="location.html">Location</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 Winnfield, Louisiana</li>
+          <li>📞 <a href="tel:+15551234567">(555) 123-4567</a></li>
+          <li>✉️ <a href="mailto:hello@tutuschill.com">hello@tutuschill.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 TuTu's Chill & Brew LLC. All rights reserved. | Proudly serving Winnfield, Louisiana</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/form.js"></script>
+</body>
+</html>
