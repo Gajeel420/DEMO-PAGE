@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrono Quest</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Courier New', monospace;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    #game-container {
+      position: relative;
+      width: 640px;
+      background: #000;
+      border: 3px solid #4a4aff;
+      box-shadow: 0 0 30px #4a4aff88, 0 0 60px #4a4aff44;
+    }
+
+    #title-screen {
+      width: 640px;
+      height: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #000020 0%, #000060 50%, #000020 100%);
+      position: relative;
+    }
+
+    .title-stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    .title-logo {
+      text-align: center;
+      z-index: 1;
+      margin-bottom: 40px;
+    }
+
+    .title-logo h1 {
+      font-size: 56px;
+      font-weight: bold;
+      color: #ffe000;
+      text-shadow: 0 0 20px #ff8800, 0 0 40px #ff4400, 3px 3px 0 #883300;
+      letter-spacing: 4px;
+      animation: titleGlow 2s ease-in-out infinite alternate;
+    }
+
+    .title-logo h2 {
+      font-size: 22px;
+      color: #88aaff;
+      letter-spacing: 8px;
+      text-shadow: 0 0 10px #4466ff;
+      margin-top: 8px;
+    }
+
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 20px #ff8800, 0 0 40px #ff4400, 3px 3px 0 #883300; }
+      100% { text-shadow: 0 0 30px #ffcc00, 0 0 60px #ff8800, 3px 3px 0 #883300; }
+    }
+
+    .title-menu {
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .menu-item {
+      font-size: 20px;
+      color: #aaddff;
+      cursor: pointer;
+      padding: 8px 32px;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+      letter-spacing: 2px;
+    }
+
+    .menu-item:hover, .menu-item.selected {
+      color: #ffe000;
+      border-color: #ffe000;
+      text-shadow: 0 0 10px #ffaa00;
+      background: rgba(255, 224, 0, 0.1);
+    }
+
+    .title-footer {
+      z-index: 1;
+      margin-top: 30px;
+      font-size: 11px;
+      color: #445566;
+      letter-spacing: 2px;
+    }
+
+    /* Game Canvas */
+    #game-canvas {
+      display: none;
+      position: relative;
+    }
+
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    /* HUD */
+    #hud {
+      display: none;
+      background: #0a0a2a;
+      border-top: 2px solid #4a4aff;
+      padding: 8px 12px;
+      display: none;
+      flex-direction: row;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hud-party {
+      display: flex;
+      gap: 16px;
+    }
+
+    .hud-char {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 110px;
+    }
+
+    .hud-char-name {
+      font-size: 11px;
+      color: #aaddff;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    .hud-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hud-bar-label {
+      font-size: 9px;
+      width: 16px;
+      color: #888;
+    }
+
+    .hud-bar-bg {
+      width: 70px;
+      height: 7px;
+      background: #111133;
+      border: 1px solid #333355;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .hud-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.3s;
+    }
+
+    .hp-bar { background: linear-gradient(90deg, #00cc44, #00ff66); }
+    .mp-bar { background: linear-gradient(90deg, #4466ff, #88aaff); }
+
+    .hud-bar-val {
+      font-size: 9px;
+      color: #aaa;
+      min-width: 32px;
+    }
+
+    #hud-location {
+      margin-left: auto;
+      text-align: right;
+    }
+
+    #hud-location-name {
+      font-size: 12px;
+      color: #ffe000;
+      letter-spacing: 1px;
+    }
+
+    #hud-time {
+      font-size: 10px;
+      color: #4488aa;
+      margin-top: 2px;
+    }
+
+    /* Battle Screen */
+    #battle-screen {
+      display: none;
+      flex-direction: column;
+      width: 640px;
+    }
+
+    #battle-canvas-container {
+      position: relative;
+      height: 300px;
+    }
+
+    #battle-ui {
+      background: #050510;
+      border-top: 2px solid #4a4aff;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #battle-message {
+      background: #0a0a1e;
+      border: 1px solid #334;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #ddeeff;
+      min-height: 40px;
+      letter-spacing: 0.5px;
+      border-radius: 3px;
+    }
+
+    #battle-commands {
+      display: flex;
+      gap: 8px;
+    }
+
+    .battle-cmd-group {
+      flex: 1;
+    }
+
+    .battle-cmd-title {
+      font-size: 10px;
+      color: #6688aa;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+      padding-left: 4px;
+    }
+
+    .battle-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .battle-btn {
+      background: #0a0a2a;
+      border: 1px solid #334466;
+      color: #aaccff;
+      padding: 5px 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+      letter-spacing: 1px;
+      border-radius: 2px;
+      transition: all 0.15s;
+    }
+
+    .battle-btn:hover:not(:disabled) {
+      background: #1a1a4a;
+      border-color: #6688ff;
+      color: #ffe000;
+      text-shadow: 0 0 8px #ffe000;
+    }
+
+    .battle-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .battle-btn.mp-cost::after {
+      content: attr(data-mp) ' MP';
+      float: right;
+      font-size: 10px;
+      color: #6688ff;
+    }
+
+    #battle-party-status {
+      display: flex;
+      gap: 16px;
+      padding: 8px 4px 0;
+      border-top: 1px solid #1a1a3a;
+    }
+
+    .battle-char-status {
+      flex: 1;
+      background: #0a0a1e;
+      border: 1px solid #223;
+      border-radius: 3px;
+      padding: 6px 8px;
+    }
+
+    .bcs-name {
+      font-size: 12px;
+      color: #aaddff;
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+
+    .bcs-hp, .bcs-mp {
+      font-size: 11px;
+      color: #778899;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bcs-bar-bg {
+      flex: 1;
+      height: 5px;
+      background: #111133;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .bcs-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    /* Dialog box */
+    #dialog-box {
+      display: none;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(5, 5, 20, 0.95);
+      border-top: 2px solid #4a4aff;
+      padding: 12px 16px;
+      z-index: 100;
+    }
+
+    #dialog-speaker {
+      font-size: 11px;
+      color: #ffe000;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    #dialog-text {
+      font-size: 14px;
+      color: #ddeeff;
+      line-height: 1.5;
+      min-height: 42px;
+    }
+
+    #dialog-prompt {
+      text-align: right;
+      font-size: 11px;
+      color: #4466ff;
+      margin-top: 6px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Transition overlay */
+    #transition-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #000;
+      z-index: 1000;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    /* Notification */
+    #notif {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.85);
+      border: 1px solid #ffe000;
+      color: #ffe000;
+      padding: 6px 16px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      border-radius: 3px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 50;
+    }
+
+    /* Level up overlay */
+    #levelup-overlay {
+      display: none;
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,20,0.9);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #levelup-overlay h2 {
+      font-size: 32px;
+      color: #ffe000;
+      text-shadow: 0 0 20px #ff8800;
+      letter-spacing: 4px;
+      animation: titleGlow 0.5s infinite alternate;
+    }
+
+    .levelup-stat {
+      font-size: 15px;
+      color: #aaddff;
+      letter-spacing: 2px;
+    }
+
+    .levelup-stat span {
+      color: #00ff88;
+    }
+  </style>
+</head>
+<body>
+
+<div id="transition-overlay"></div>
+
+<!-- Title Screen -->
+<div id="title-screen">
+  <div class="title-stars" id="stars"></div>
+  <div class="title-logo">
+    <h1>CHRONO QUEST</h1>
+    <h2>AN EPIC ADVENTURE</h2>
+  </div>
+  <div class="title-menu">
+    <div class="menu-item" id="btn-new-game">NEW GAME</div>
+    <div class="menu-item" id="btn-controls">CONTROLS</div>
+  </div>
+  <div class="title-footer">PRESS ENTER OR CLICK TO SELECT</div>
+</div>
+
+<!-- Game Container (hidden until game starts) -->
+<div id="game-container" style="display:none;">
+  <div id="notif"></div>
+
+  <!-- Overworld -->
+  <div id="game-canvas">
+    <canvas id="world-canvas" width="640" height="400"></canvas>
+    <div id="dialog-box">
+      <div id="dialog-speaker"></div>
+      <div id="dialog-text"></div>
+      <div id="dialog-prompt">▼ PRESS ENTER</div>
+    </div>
+    <div id="levelup-overlay">
+      <h2>LEVEL UP!</h2>
+      <div id="levelup-stats"></div>
+      <div class="menu-item" id="levelup-ok">CONTINUE</div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-party" id="hud-party"></div>
+    <div id="hud-location">
+      <div id="hud-location-name">LEENE SQUARE</div>
+      <div id="hud-time">1000 A.D.</div>
+    </div>
+  </div>
+
+  <!-- Battle Screen -->
+  <div id="battle-screen">
+    <div id="battle-canvas-container">
+      <canvas id="battle-canvas" width="640" height="300"></canvas>
+    </div>
+    <div id="battle-ui">
+      <div id="battle-message">Battle begins!</div>
+      <div id="battle-commands">
+        <div class="battle-cmd-group">
+          <div class="battle-cmd-title">ATTACK</div>
+          <div class="battle-btns" id="attack-btns"></div>
+        </div>
+        <div class="battle-cmd-group">
+          <div class="battle-cmd-title">TECHS</div>
+          <div class="battle-btns" id="tech-btns"></div>
+        </div>
+        <div class="battle-cmd-group">
+          <div class="battle-cmd-title">ITEMS</div>
+          <div class="battle-btns" id="item-btns"></div>
+        </div>
+      </div>
+      <div id="battle-party-status" class="hud-party"></div>
+    </div>
+  </div>
+</div>
+
+<script src="game/engine.js"></script>
+</body>
+</html>
